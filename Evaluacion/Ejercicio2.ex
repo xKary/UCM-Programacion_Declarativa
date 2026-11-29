@@ -77,8 +77,9 @@ defmodule Ejercicio2 do
 
   def eventos_solapados(eventos, dia) do
   	for e1 <- eventos, e2 <- eventos,
-        e1.nombre != e2.nombre and
-        e1.dia == e2.dia and
+        e1.dia == dia and
+        e2.dia == dia and
+        e1.nombre < e2.nombre and
         solapan?(e1, e2),
         uniq: true do
         {e1.nombre, e2.nombre}
@@ -95,12 +96,16 @@ defmodule Ejercicio2 do
 
   def evaluar_polinomio(p, v) do
    Stream.zip_with(p, potencias(v), fn x, y -> x*y end)
-   |> Enum.reduce(fn x, acc -> x + acc end)
+   |> Enum.reduce(0, fn x, acc -> x + acc end)
   end
 
+  def derivada([]), do: []
   def derivada(ps) do
-   grado = length(ps) - 1
-   Enum.zip_with(tl(ps), 1..grado, fn x, y -> x*y end)
+   grado = length(tl(ps))
+   cond do
+    grado == 0 -> []
+    grado > 0 -> Enum.zip_with(tl(ps), 1..grado, fn x, y -> x*y end)
+   end
   end
 
   def raiz(p, v_ini, n) do
