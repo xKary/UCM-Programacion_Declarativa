@@ -1,21 +1,31 @@
 defmodule ContadorServer do
   use GenServer
 
-  def init(_) do
-    {:ok, 0}
+  def init(max) when max >= 0 do
+    {:ok, {0, max}}
+  end
+  def init(max) do
+    {:stop, :bad_max}
   end
 
-  def handle_cast(:incrementar, n) do
-    {:noreply, n + 1}
+  def handle_cast(:incrementar, {n, max}) when n < max do
+    {:noreply, {n + 1, max}}
   end
 
-
-  def handle_cast(:decrementar, n) do
-    {:noreply, n - 1}
+  def handle_cast(:incrementar, {n, max}) do
+    {:noreply, {n, max}}
   end
 
-  def handle_call(:obtener, _from, n) do
-    {:reply, n, n}
+  def handle_cast(:decrementar, {n, max}) when n > 0 do
+    {:noreply, {n - 1, max}}
+  end
+
+  def handle_cast(:decrementar, {n, max}) do
+    {:noreply, {n, max}}
+  end
+
+  def handle_call(:obtener, _from, {n, max}) do
+    {:reply, n, {n, max}}
   end
 
 end
