@@ -14,3 +14,7 @@ Código fuente ejemplos: https://github.com/manuelmontenegro/PDAP-2026-27/tree/m
 ## Tema 2
 Programación funcional en Java
 Slides: https://manuelmontenegro.github.io/PDAP-2026-27/Tema2.html#/title-slide
+
+## Tema 3
+Programación concurrente en Elixir
+Slides: https://manuelmontenegro.github.io/PDAP-2026-27/Tema3.html#/title-slide
